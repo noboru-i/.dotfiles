@@ -9,6 +9,7 @@
     ];
     brews = [
       "cocoapods"
+      "python@3.14" # gcloud-cli cask の依存。明示しないと cleanup が依存 formula を消そうとして失敗する。
     ];
     casks = [
       "1password"
