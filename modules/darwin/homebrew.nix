@@ -9,6 +9,7 @@
     ];
     brews = [
       "cocoapods"
+      "mise" # CLI は原則 Nix 管理だが、nixpkgs 版はバイナリキャッシュが無いとソースビルドになり make switch が遅いため例外的に Homebrew で管理する。
       "python@3.14" # gcloud-cli cask の依存。明示しないと cleanup が依存 formula を消そうとして失敗する。
     ];
     casks = [

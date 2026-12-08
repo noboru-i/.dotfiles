@@ -25,11 +25,9 @@
     android-cli
     yarn
     pinact
-    terraform
     uv
     claude-code
     firebase-tools
-    mise
     graphviz
     ffmpeg
     terminal-notifier
