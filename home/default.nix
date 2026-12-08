@@ -49,4 +49,9 @@ in
     "gh/config.yml".source   = link "config/gh/config.yml";
     "mise/config.toml".source = link "config/mise/config.toml";
   };
+
+  xdg.dataFile = {
+    # mise の自作プラグイン (~/.local/share/mise/plugins/<name>)
+    "mise/plugins/flutter".source = link "config/mise/plugins/flutter";
+  };
 }
