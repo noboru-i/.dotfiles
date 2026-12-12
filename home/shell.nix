@@ -1,10 +1,14 @@
 # シェル（zsh）と mise の設定。main ユーザーのほか、ホストによっては他ユーザー（例: NI-mini-2026 の agent）にも配る。
-# リンク先は常に main ユーザー（specialArgs の username）の ~/.dotfiles を指す。
-# 他ユーザーに配る場合、そのユーザーが /Users/<username> を辿れる（staff グループ等）ことが前提。
+# - main ユーザー（specialArgs の username）: ~/.dotfiles への mkOutOfStoreSymlink（編集が即反映される）
+# - それ以外のユーザー: Nix store にコピーしたものを配る（make switch 後に反映）。
+#   他ユーザーは main の home を読めない（読ませない）ため。docs/adr/0002 参照。
 { pkgs, config, username, ... }:
 let
-  dotfiles = "/Users/${username}/.dotfiles";
-  link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
+  isMainUser = config.home.username == username;
+  link = path:
+    if isMainUser
+    then config.lib.file.mkOutOfStoreSymlink "/Users/${username}/.dotfiles/${path}"
+    else ../. + "/${path}";
 in
 {
   home.file = {

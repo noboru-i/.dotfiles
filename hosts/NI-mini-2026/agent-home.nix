@@ -1,6 +1,6 @@
 # agent ユーザー（Hermes Agent 用アカウント）の home-manager 設定。
 # 人間が agent アカウントにログインして操作することもあるため、main ユーザーと同じシェル環境・パッケージを配る。
-# 設定ファイルは main ユーザーの ~/.dotfiles へのリンクなので、編集は main 側で行えば即反映される。
+# agent は main の home を読めないため、設定ファイルは Nix store にコピーして配る（編集は make switch 後に反映）。
 { ... }: {
   imports = [
     ../../home/packages.nix
