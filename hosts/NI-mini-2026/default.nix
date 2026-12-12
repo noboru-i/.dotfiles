@@ -18,6 +18,11 @@
     lima
   ];
 
+  # agent ユーザーにも home-manager でシェル設定・パッケージを配る（make switch 時に一緒に適用される）。
+  # ユーザー自体は手動で作成済みのため knownUsers には入れず、nix-darwin にはユーザーを作成・変更させない。
+  users.users.agent.home = "/Users/agent";
+  home-manager.users.agent = import ./agent-home.nix;
+
   # Hermes Agent の gateway を常時稼働させるため、システムをスリープさせない（ディスプレイは対象外）
   power.sleep.computer = "never";
 }

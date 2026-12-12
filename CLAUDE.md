@@ -5,6 +5,7 @@
 ## このリポジトリでの作業の基本
 
 - `config/` 配下が実体（直接編集する場所）。`home/default.nix` はそれを `~/` 以下へ symlink するマッピングを定義しているだけ。
+- zsh と mise のリンクは `home/shell.nix` に分離している。NI-mini-2026 では agent ユーザーにも同じものを配るため（`hosts/NI-mini-2026/agent-home.nix`）、リンク先は常に main ユーザーの `~/.dotfiles` を指す。
 - 新しい設定ファイルを `config/claude/` などに追加したときは、`home/default.nix` の `home.file` にリンク定義を追加しないと反映されない（symlinkされていないファイルは home-manager 管理外）。
 - ディレクトリ丸ごと運用したい対象（例: `config/claude/skills/`）は、個別ファイルではなく **ディレクトリ単位** で `mkOutOfStoreSymlink` すること。今後中身が増えても `default.nix` を変更不要にするため。
   - 例: `".claude/skills".source = link "config/claude/skills";`
