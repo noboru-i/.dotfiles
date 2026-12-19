@@ -7,15 +7,18 @@
     "hermes-agent" # CLI は原則 Nix 管理だが、nixpkgs に存在しないため例外的に Homebrew で管理する。
   ];
   homebrew.casks = [
+    "blender" # /Applications に入るため agent からも使える
     "hermes-desktop"
   ];
 
-  # Apple Virtualization.framework 上で Linux VM を動かすため。
+  # lima: Apple Virtualization.framework 上で Linux VM を動かすため。
+  # voicevox-engine: 音声合成の HTTP サーバー（GUI エディタは含まない）。
   # 他ユーザー（agent）や launchd の plist からも参照できるよう、home-manager ではなく
-  # システムパッケージにして /run/current-system/sw/bin/limactl という安定したパスで提供する。
+  # システムパッケージにして /run/current-system/sw/bin/ 以下の安定したパスで提供する。
   # （nix store の絶対パスを plist に書くと、更新や GC のたびに壊れるため）
   environment.systemPackages = with pkgs; [
     lima
+    voicevox-engine
   ];
 
   # agent ユーザーにも home-manager でシェル設定・パッケージを配る（make switch 時に一緒に適用される）。
