@@ -7,6 +7,7 @@
     "hermes-agent" # CLI は原則 Nix 管理だが、nixpkgs に存在しないため例外的に Homebrew で管理する。
   ];
   homebrew.casks = [
+    "bambu-studio"
     "blender" # /Applications に入るため agent からも使える
     "hermes-desktop"
   ];
