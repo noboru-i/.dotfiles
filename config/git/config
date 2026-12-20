@@ -37,6 +37,9 @@
 [includeIf "gitdir:~/ghq/github.com/noboru-i/**"]
   path = ~/.gitconfig-noboru-i
 
+[includeIf "gitdir:~/.dotfiles/"]
+  path = ~/.gitconfig-noboru-i
+
 [push]
   default = current
   autoSetupRemote = true
